@@ -1,0 +1,60 @@
+# 蒸馏配置 v2
+# 修改此文件来定义你要蒸馏的对象和工程运行方式。
+
+target:
+  name: "示例人物"
+  slug: "example-person"      # 唯一标识：小写字母、数字、连字符
+  role: "colleague"           # self | colleague | mentor | family | partner | friend | public-figure
+
+engine:
+  # four_dim: procedure / interaction / memory / personality
+  # seven_dim: 说话方式 / 性格锚点 / 反面校准 / 关键记忆 / 立场 / 情感 / 做事方式 / 矛盾面
+  # hybrid: 生产推荐，四维结构化知识 + 七维人格校准
+  mode: "hybrid"
+  max_chars_per_chunk: 12000
+  max_output_chars: 6000
+
+sources:
+  corpus: "./corpus"          # 可写多个路径；也可在 CLI/Web 中直接提交文本
+  exclude:
+    - "README.md"             # 避免把说明文件当成人格材料
+    - "LICENSE*"
+    - "*.tmp"
+    - "*.bak"
+  metadata:
+    language: "zh"
+    timezone: "Asia/Shanghai"
+
+# 留空时按 engine.mode + target.role 自动选择维度。
+# 如需手动指定，可取消注释：
+# dimensions:
+#   - negative_calibration
+#   - speech_style
+#   - personality_anchors
+#   - procedure
+#   - interaction
+#   - contradictions
+
+ai:
+  # 底层模型建议见 docs/MODELS.md
+  # auto: 有 DISTILL_API_KEY/OPENAI_API_KEY 且设置 model 时调用；否则 dry-run
+  # dry-run: 只生成 prompt-pack，适合审阅/离线处理
+  # openai-compatible: 自定义 ChatGPT 协议 /v1/chat/completions
+  # openai-chat: OpenAI /v1/chat/completions
+  # openai-responses: OpenAI /v1/responses
+  # anthropic: Claude /v1/messages
+  # google-gemini: Gemini 原生 generateContent
+  provider: "auto"
+  base_url: ""                 # 留空时按 provider 自动选择官方默认地址
+  model: ""                    # 推荐用环境变量 DISTILL_MODEL 提供
+  temperature: 0.2
+  timeout: 120
+  max_tokens: 4096
+
+privacy:
+  require_consent: true
+  scan_sensitive: true
+
+output:
+  base: "./output"
+  format: "skill"

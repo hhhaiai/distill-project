@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local runtime / agent state
+.omx/
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
+
+# Secrets
+.env
+.env.*
+*.key
+
+# Generated distillation outputs
+output/*
+!output/.gitkeep
+
+# Distillation transient directories
+output/.tmp-*/
+output/.*.tmp-*/
+output/.*.bak-*/
